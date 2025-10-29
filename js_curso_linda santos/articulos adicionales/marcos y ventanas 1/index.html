@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript.info - Marcos y Ventanas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f2; /* Rosa suave */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #ff69b4; /* Rosa más intenso para el título principal */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section-container {
+            background-color: #fff0f5; /* Rosa muy claro para los contenedores */
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 5px solid #ff69b4;
+        }
+        h2 {
+            color: #ff1493; /* Rosa oscuro para subtítulos */
+            margin-top: 0;
+            border-bottom: 1px solid #ffb6c1;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .code-output {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        .console-output {
+            background-color: #222;
+            color: #0f0;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Marcos y Ventanas</h1>
+    <p style="text-align: center; color: #777;">&lt;F12&gt; para ver la mayoría de los resultados y la consola.</p>
+
+    <div id="tema-611" class="section-container">
+        <h2>6.1.1 Ventanas emergentes y métodos de ventana</h2>
+        <p>Aquí se demostrará cómo abrir nuevas ventanas/pestañas y cómo interactuar con ellas. Se usará `window.open` y se explorarán sus retornos.</p>
+        <button id="openNewWindowBtn">Abrir Nueva Ventana</button>
+        <button id="closeOpenedWindowBtn">Cerrar Ventana Abierta</button>
+        <div class="code-output" id="windowOpenOutput"></div>
+    </div>
+
+    <div id="tema-612" class="section-container">
+        <h2>6.1.2 Comunicación entre ventanas</h2>
+        <p>En esta sección, veremos cómo una ventana (la principal) puede enviar mensajes a otra ventana y viceversa, utilizando `postMessage`.</p>
+        <p>Asegúrate de que la ventana abierta en el punto anterior esté aún abierta para que funcione la comunicación.</p>
+        <button id="sendMessageToNewWindowBtn">Enviar Mensaje a Ventana</button>
+        <div class="code-output" id="windowMessageOutput"></div>
+        <h3>Mensajes Recibidos de la Ventana Hija:</h3>
+        <div class="code-output" id="receivedMessagesOutput">Esperando mensajes...</div>
+    </div>
+
+    <div id="tema-613" class="section-container">
+        <h2>6.1.3 El ataque de secuestro de clics (Clickjacking)</h2>
+        <p>Este es un concepto importante de seguridad. Se explicará qué es el clickjacking y cómo se puede prevenir. Para demostrarlo, se usará la consola del navegador y se discutirá la vulnerabilidad, sin intentar ejecutar un ataque real. Se mostrará una simulación de cómo podría verse.</p>
+        <p><strong>Nota:</strong> No se intentará un ataque real de clickjacking por razones de seguridad. La explicación y la "simulación" se centrarán en la teoría y prevención.</p>
+        <button id="simulateClickjackingBtn">Simular Explicación de Clickjacking (Ver Consola)</button>
+        <div class="console-output" id="clickjackingConsoleOutput">Mira la consola (F12) para la explicación de seguridad.</div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

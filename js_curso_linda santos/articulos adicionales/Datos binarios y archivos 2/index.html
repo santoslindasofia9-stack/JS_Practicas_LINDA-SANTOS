@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript.info - Datos Binarios y Archivos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffe6f2; /* Rosa claro para el fondo */
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #ff66b2; /* Rosa más oscuro para el título */
+            margin-bottom: 40px;
+        }
+        .section-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            border-top: 5px solid #ff99cc; /* Borde superior rosa */
+        }
+        h2 {
+            color: #ff3399; /* Rosa vibrante para los subtítulos */
+            margin-top: 0;
+            border-bottom: 1px solid #ffccdd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #ff66b2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .result-box {
+            background-color: #fce6f0; /* Fondo más claro para los resultados */
+            border: 1px dashed #ff99cc;
+            padding: 15px;
+            min-height: 50px; /* Para que sea visible incluso si no hay contenido */
+            margin-top: 10px;
+            font-family: monospace;
+            white-space: pre-wrap; /* Para mantener el formato del texto */
+            word-wrap: break-word; /* Para que el texto largo se ajuste */
+        }
+        .console-output {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 15px;
+            min-height: 50px;
+            margin-top: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .info-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .code-example {
+            background-color: #f8f8f8;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Calidad del Curso</h1>
+    <p style="text-align: center; color: #ff66b2;">&lt;F12&gt; para ver la mayoría de los resultados.</p>
+
+    <!-- Sección 3.1: Depuración en el navegador -->
+    <div class="section-container" id="tema-3-1">
+        <h2>3.1 Depuración en el navegador</h2>
+        <p class="info-text">Aquí se mostrarán mensajes en la consola del navegador para depuración.</p>
+        <div class="console-output" id="output-3-1">
+            <!-- Los mensajes de depuración se pueden mostrar aquí o en la consola de F12 -->
+            Ver consola (F12) para los mensajes de depuración de main.js.
+        </div>
+    </div>
+
+    <!-- Sección 3.2: Estilo de codificación -->
+    <div class="section-container" id="tema-3-2">
+        <h2>3.2 Estilo de codificación</h2>
+        <p class="info-text">Ejemplo de código con buen estilo y formato.</p>
+        <div class="code-example" id="output-3-2">
+            <!-- El código con buen estilo se puede mostrar aquí -->
+            function calcularSuma(a, b) {<br>&nbsp;&nbsp;const resultado = a + b;<br>&nbsp;&nbsp;return resultado;<br>}
+        </div>
+    </div>
+
+    <!-- Sección 3.3: Comentarios -->
+    <div class="section-container" id="tema-3-3">
+        <h2>3.3 Comentarios</h2>
+        <p class="info-text">Este tema se explica a través de los comentarios en el archivo `main.js`.</p>
+        <div class="result-box" id="output-3-3">
+            Revisa el archivo `main.js` para ver los ejemplos de comentarios.
+        </div>
+    </div>
+
+    <h1>Datos binarios y archivos</h1>
+
+    <!-- Sección 2.1: ArrayBuffer, arrays binarios -->
+    <div class="section-container" id="tema-2-1">
+        <h2>2.1 ArrayBuffer, arrays binarios</h2>
+        <h3>Resultados:</h3>
+        <div class="result-box" id="output-2-1"></div>
+        <h3>Consola (F12):</h3>
+        <div class="console-output" id="console-2-1"></div>
+    </div>
+
+    <!-- Sección 2.2: TextDecoder y TextEncoder -->
+    <div class="section-container" id="tema-2-2">
+        <h2>2.2 TextDecoder y TextEncoder</h2>
+        <h3>Resultados:</h3>
+        <div class="result-box" id="output-2-2"></div>
+        <h3>Consola (F12):</h3>
+        <div class="console-output" id="console-2-2"></div>
+    </div>
+
+    <!-- Sección 2.3: Blob -->
+    <div class="section-container" id="tema-2-3">
+        <h2>2.3 Blob</h2>
+        <h3>Resultados:</h3>
+        <div class="result-box" id="output-2-3"></div>
+        <h3>Consola (F12):</h3>
+        <div class="console-output" id="console-2-3"></div>
+        <h3>Ejemplo de descarga:</h3>
+        <button id="downloadBlobButton" style="margin-top: 10px; padding: 10px 15px; background-color: #ff3399; color: white; border: none; border-radius: 5px; cursor: pointer;">Descargar Blob (texto)</button>
+    </div>
+
+    <!-- Sección 2.4: File y FileReader -->
+    <div class="section-container" id="tema-2-4">
+        <h2>2.4 File y FileReader</h2>
+        <h3>Resultados:</h3>
+        <div class="result-box" id="output-2-4"></div>
+        <h3>Consola (F12):</h3>
+        <div class="console-output" id="console-2-4"></div>
+        <h3>Selecciona un archivo (texto):</h3>
+        <input type="file" id="fileInput" style="margin-top: 10px;">
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

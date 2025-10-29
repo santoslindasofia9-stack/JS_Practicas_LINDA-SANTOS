@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calidad del Curso & Almacenamiento de Datos</title>
+    <style>
+        /* Estilos generales para el cuerpo */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fbe9e7; /* Fondo rosa muy claro para todo el cuerpo */
+            color: #333;
+        }
+
+        /* Estilos para el encabezado principal */
+        h1 {
+            text-align: center;
+            color: #ff4081; /* Rosa intenso para el título principal */
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos para las secciones principales (contenedor de cada tema) */
+        .section-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffe0b2; /* Color melocotón claro para el fondo de cada sección */
+            border: 1px solid #ffab91; /* Borde suave */
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilos para los títulos de cada subsección (ej. 3.1 Depuración) */
+        h2 {
+            background-color: #ff8a65; /* Rosa-naranja para el fondo del título */
+            color: white;
+            padding: 12px 20px;
+            margin: -25px -25px 20px -25px; /* Ajuste para que el fondo del título se extienda */
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* Estilos para los cuadros de contenido dentro de cada sección */
+        .content-box {
+            background-color: #fff8e1; /* Amarillo muy claro para el contenido interior */
+            border: 1px solid #ffd54f; /* Borde amarillo suave */
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* Estilos para los párrafos de descripción */
+        p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Estilos para los subtítulos dentro de los content-box (ej. LocalStorage) */
+        h3 {
+            color: #ff7043; /* Naranja medio */
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px dotted #ffccbc;
+            padding-bottom: 5px;
+        }
+
+        /* Estilos para los inputs de texto */
+        input[type="text"] {
+            width: calc(100% - 160px); /* Ajustado para dejar espacio a los botones */
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ffccbc; /* Borde rosa claro */
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-sizing: border-box; /* Incluye padding y border en el width */
+        }
+
+        /* Estilos para los botones */
+        button {
+            background-color: #ffab91; /* Naranja-rosa suave */
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 8px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #ff7043; /* Naranja más oscuro al pasar el mouse */
+            transform: translateY(-2px); /* Pequeño efecto al pasar el mouse */
+        }
+
+        /* Área para mostrar resultados */
+        .result-area {
+            background-color: #fff3e0; /* Naranja muy claro */
+            border: 1px dashed #ffab91;
+            padding: 12px;
+            margin-top: 15px;
+            min-height: 40px;
+            color: #d84315; /* Naranja oscuro para el texto de resultado */
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 6px;
+            display: flex; /* Para centrar verticalmente el texto si es corto */
+            align-items: center;
+        }
+
+        /* Estilos para bloques de código preformateado */
+        pre {
+            background-color: #f0f4c3; /* Verde muy claro para el código */
+            padding: 15px;
+            border-left: 4px solid #cddc39; /* Borde verde lima */
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border-radius: 5px;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #4a148c; /* Morado oscuro para el texto del código */
+        }
+
+        /* Estilo para la línea de F12 */
+        .f12-note {
+            text-align: center;
+            color: #888;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #ff4081;">calidad del Curso</h1>
+    <p class="f12-note">&lt;F12&gt; para ver la mayoría de los resultados.</p>
+
+    <!-- Sección 3.1 Depuración en el navegador -->
+    <div class="section-container">
+        <h2>3.1 Depuración en el navegador</h2>
+        <div class="content-box">
+            <p>Aquí se mostrarán mensajes en la consola del navegador para depuración.</p>
+            <button onclick="runConsoleLogExample()">Ver en Consola (F12)</button>
+            <div class="result-area"></div>
+        </div>
+    </div>
+
+    <!-- Sección 3.2 Estilo de codificación -->
+    <div class="section-container">
+        <h2>3.2 Estilo de codificación</h2>
+        <div class="content-box">
+            <p>Ejemplo de código con buen estilo y formato.</p>
+            <pre><code>// Este es un ejemplo de código con buen estilo
+function calculateSum(a, b) {
+  const result = a + b;
+  return result;
+}
+const total = calculateSum(5, 10);
+console.log('El total es:', total);
+            </code></pre>
+        </div>
+    </div>
+
+    <!-- Sección 3.3 Comentarios -->
+    <div class="section-container">
+        <h2>3.3 Comentarios</h2>
+        <div class="content-box">
+            <p>Este tema se explica a través de los comentarios en el archivo 'main.js'.</p>
+            <p style="color: #ff7043; font-weight: bold;">Revisa el archivo main.js para ver los ejemplos de comentarios.</p>
+        </div>
+    </div>
+
+    <!-- Sección 4.1 Cookies, document.cookie -->
+    <div class="section-container" id="topic-4-1">
+        <h2>4.1 Cookies, document.cookie</h2>
+        <div class="content-box">
+            <p>Aquí se mostrarán los ejemplos relacionados con Cookies.</p>
+            <button onclick="setCookieExample()">Establecer Cookie</button>
+            <button onclick="getCookieExample()">Obtener Cookie</button>
+            <button onclick="deleteCookieExample()">Eliminar Cookie</button>
+            <div id="cookies-output" class="result-area"></div>
+        </div>
+    </div>
+
+    <!-- Sección 4.2 LocalStorage, sessionStorage -->
+    <div class="section-container" id="topic-4-2">
+        <h2>4.2 LocalStorage, sessionStorage</h2>
+        <div class="content-box">
+            <p>Aquí se mostrarán los ejemplos de LocalStorage y SessionStorage.</p>
+            <h3>LocalStorage</h3>
+            <input type="text" id="localStorageInput" placeholder="Dato para LocalStorage">
+            <button onclick="setLocalStorageExample()">Guardar LocalStorage</button>
+            <button onclick="getLocalStorageExample()">Cargar LocalStorage</button>
+            <button onclick="removeLocalStorageExample()">Eliminar LocalStorage</button>
+            <div id="localStorage-output" class="result-area"></div>
+
+            <h3>SessionStorage</h3>
+            <input type="text" id="sessionStorageInput" placeholder="Dato para SessionStorage">
+            <button onclick="setSessionStorageExample()">Guardar SessionStorage</button>
+            <button onclick="getSessionStorageExample()">Cargar SessionStorage</button>
+            <button onclick="removeSessionStorageExample()">Eliminar SessionStorage</button>
+            <div id="sessionStorage-output" class="result-area"></div>
+        </div>
+    </div>
+
+    <!-- Sección 4.3 IndexedDB -->
+    <div class="section-container" id="topic-4-3">
+        <h2>4.3 IndexedDB</h2>
+        <div class="content-box">
+            <p>Aquí se mostrarán los ejemplos relacionados con IndexedDB.</p>
+            <input type="text" id="indexedDbKey" placeholder="Clave">
+            <input type="text" id="indexedDbValue" placeholder="Valor">
+            <button onclick="addIndexedDbData()">Guardar en IndexedDB</button>
+            <button onclick="getIndexedDbData()">Cargar de IndexedDB</button>
+            <button onclick="deleteIndexedDbData()">Eliminar de IndexedDB</button>
+            <div id="indexedDb-output" class="result-area"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

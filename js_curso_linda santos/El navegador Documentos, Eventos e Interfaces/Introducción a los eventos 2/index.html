@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prácticas JavaScript - Eventos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fce4ec; /* Fondo rosa claro */
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #d81b60; /* Rosa fuerte para el título */
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h2 {
+            background-color: #f8bbd0; /* Rosa más suave para los subtítulos */
+            color: #ad1457;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .code-example {
+            background-color: #e0f2f7;
+            border-left: 4px solid #00acc1;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .result-area {
+            border: 1px dashed #d81b60;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #ffebee;
+            min-height: 50px;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #ad1457;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #880e4f;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+        .event-log {
+            border: 1px solid #ff80ab;
+            background-color: #f8bbd0;
+            padding: 10px;
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            border-radius: 5px;
+        }
+        .event-log div {
+            padding: 2px 0;
+            border-bottom: 1px dotted #e91e63;
+        }
+        .event-log div:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Introducción a los eventos</h1>
+
+        <section id="tema-2-1">
+            <h2>2.1 Introducción a los eventos en el navegador</h2>
+            <p>Aquí exploraremos cómo los eventos nos permiten hacer que nuestras páginas web respondan a las interacciones del usuario.</p>
+            <p><strong>Ejemplo práctico:</strong> Un botón que cambia su texto al ser clickeado.</p>
+            <button id="btnSaludar">Haz clic aquí</button>
+            <p class="result-area" id="resultado2-1">El texto cambiará aquí.</p>
+        </section>
+
+        <section id="tema-2-2">
+            <h2>2.2 Propagación y captura de eventos</h2>
+            <p>Entenderemos cómo los eventos "viajan" a través del DOM. Observa el orden en que aparecen los mensajes en la consola y en el área de registro de eventos al hacer clic en los elementos anidados.</p>
+            <div style="border: 2px solid blue; padding: 20px; background-color: #e3f2fd;" id="divAbuelo">
+                Abuelo (captura/burbujeo)
+                <div style="border: 2px solid green; padding: 20px; margin: 10px; background-color: #e8f5e9;" id="divPadre">
+                    Padre (captura/burbujeo)
+                    <button id="btnHijo" style="margin: 10px;">Hijo (click)</button>
+                </div>
+            </div>
+            <p><strong>Registro de eventos:</strong></p>
+            <div class="event-log" id="eventLog2-2"></div>
+        </section>
+
+        <section id="tema-2-3">
+            <h2>2.3 Delegación de eventos</h2>
+            <p>La delegación de eventos nos permite manejar eventos en un contenedor padre en lugar de adjuntar un escuchador a cada elemento hijo. Haz clic en cualquiera de los elementos de la lista.</p>
+            <ul id="listaDelegacion" style="border: 1px solid #ab47bc; padding: 10px; background-color: #f3e5f5;">
+                <li data-item="1">Elemento de lista 1</li>
+                <li data-item="2">Elemento de lista 2</li>
+                <li data-item="3">Elemento de lista 3</li>
+                <li data-item="4">Elemento de lista 4</li>
+            </ul>
+            <p class="result-area" id="resultado2-3">Haz clic en un elemento de la lista.</p>
+        </section>
+
+        <section id="tema-2-4">
+            <h2>2.4 Acciones predeterminadas del navegador</h2>
+            <p>Exploraremos cómo evitar las acciones por defecto que realiza el navegador para ciertos eventos (como el envío de formularios o el clic en enlaces).</p>
+            <h3>Ejemplo 1: Evitar envío de formulario</h3>
+            <form id="myForm" style="border: 1px solid #ffab00; padding: 15px; background-color: #fff3e0;">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre">
+                <button type="submit">Enviar formulario</button>
+                <p id="formMessage" style="color: red; margin-top: 10px;"></p>
+            </form>
+
+            <h3>Ejemplo 2: Evitar navegación de enlace</h3>
+            <p><a href="https://www.google.com" id="enlaceBloqueado" target="_blank">Haz clic aquí (navegación bloqueada)</a></p>
+            <p class="result-area" id="resultado2-4-enlace">Intenta hacer clic en el enlace.</p>
+        </section>
+
+        <section id="tema-2-5">
+            <h2>2.5 Envío de eventos personalizados</h2>
+            <p>Crearemos y dispararemos nuestros propios eventos. Haz clic en el botón para activar un evento personalizado que cambiará el color del párrafo.</p>
+            <button id="btnCustomEvent">Disparar Evento Personalizado</button>
+            <p class="result-area" id="resultado2-5" style="background-color: #fce4ec;">Este párrafo cambiará de color al disparar el evento.</p>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

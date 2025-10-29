@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prácticas JavaScript - DOM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec; /* Rosa claro, similar a la imagen */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            color: #d81b60; /* Rosa más intenso para el título */
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #d81b60;
+            border-bottom: 2px solid #f8bbd0;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        section {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #f06292; /* Borde rosa lateral */
+        }
+        .output-box {
+            background-color: #ffebee; /* Fondo rosa aún más claro para outputs */
+            border: 1px dashed #f06292;
+            padding: 15px;
+            margin-top: 10px;
+            min-height: 50px;
+            white-space: pre-wrap; /* Para mostrar saltos de línea y espacios */
+            word-wrap: break-word; /* Para asegurar que el texto se ajuste */
+            color: #4a148c; /* Texto morado para diferenciar */
+        }
+        .code-example {
+            background-color: #e0e0e0;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        pre {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f8bbd0;
+            color: #888;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Prácticas JavaScript: Documento</h1>
+        <p class="note">Abre la consola del navegador (F12) para ver más resultados y depuración.</p>
+    </header>
+
+    <main>
+        <section id="tema-1-1">
+            <h2>1.1 Entorno del navegador, especificaciones</h2>
+            <p>Sección para conceptos teóricos y dónde el navegador ejecuta JS.</p>
+            <div class="output-box" id="output-1-1">
+                // La consola es clave aquí. Ver ejemplo en main.js
+            </div>
+        </section>
+
+        <section id="tema-1-2">
+            <h2>1.2 Árbol del Modelo de Objetos del Documento (DOM)</h2>
+            <p>El DOM como representación HTML en objetos.</p>
+            <div class="output-box" id="output-1-2">
+                // Ver estructura en la consola o inspeccionar este elemento.
+                Este es un párrafo dentro de la sección 1.2.
+                <p>Otro párrafo anidado.</p>
+                <div id="nested-div-1-2">Este es un div anidado.</div>
+            </div>
+        </section>
+
+        <section id="tema-1-3">
+            <h2>1.3 Recorriendo el DOM</h2>
+            <p>Demostración de cómo acceder a elementos padres, hijos y hermanos.</p>
+            <div class="output-box" id="output-1-3">
+                <p>Primer párrafo hijo.</p>
+                <p>Segundo párrafo hijo.</p>
+                <span>Este es un span hermano del párrafo.</span>
+            </div>
+        </section>
+
+        <section id="tema-1-4">
+            <h2>1.4 Buscar: getElement*, querySelector*</h2>
+            <p>Métodos para encontrar elementos específicos en el DOM.</p>
+            <div class="output-box" id="output-1-4">
+                <p class="search-item">Párrafo con clase 'search-item'.</p>
+                <div id="unique-id-search">Div con ID 'unique-id-search'.</div>
+                <div class="search-item">Otro div con clase 'search-item'.</div>
+            </div>
+        </section>
+
+        <section id="tema-1-5">
+            <h2>1.5 Propiedades del nodo: tipo, etiqueta y contenido</h2>
+            <p>Accediendo a las propiedades básicas de los nodos.</p>
+            <div class="output-box" id="output-1-5">
+                <p id="node-properties-p">Este párrafo tiene contenido de texto.</p>
+            </div>
+        </section>
+
+        <section id="tema-1-6">
+            <h2>1.6 Atributos y propiedades</h2>
+            <p>Diferencia entre atributos HTML y propiedades DOM.</p>
+            <div class="output-box" id="output-1-6">
+                <input type="text" id="myInput" value="Valor inicial" data-custom="Dato personalizado">
+            </div>
+        </section>
+
+        <section id="tema-1-7">
+            <h2>1.7 Modificando el documento</h2>
+            <p>Creando, añadiendo, eliminando y clonando elementos.</p>
+            <div class="output-box" id="output-1-7">
+                <ul id="list-to-modify">
+                    <li>Elemento original 1</li>
+                    <li>Elemento original 2</li>
+                </ul>
+                <div id="new-elements-container"></div>
+            </div>
+        </section>
+
+        <section id="tema-1-8">
+            <h2>1.8 Estilos y clases</h2>
+            <p>Manipulando los estilos CSS y las clases de los elementos.</p>
+            <div class="output-box" id="output-1-8">
+                <p id="styled-paragraph" class="initial-class">Este párrafo cambiará de estilo y clases.</p>
+            </div>
+        </section>
+
+        <section id="tema-1-9">
+            <h2>1.9 Tamaño de elementos y desplazamiento</h2>
+            <p>Obteniendo dimensiones y posiciones de los elementos.</p>
+            <div class="output-box" id="output-1-9" style="width: 200px; height: 100px; border: 2px solid blue; padding: 10px; margin: 20px; overflow: auto;">
+                Este div tiene un tamaño, padding, margen y un scroll para demostrar las propiedades de desplazamiento.
+                <br><br><br><br><br>
+                Contenido adicional para hacer scroll.
+            </div>
+        </section>
+
+        <section id="tema-1-10">
+            <h2>1.10 Tamaño de ventana y desplazamiento</h2>
+            <p>Midiendo el viewport y el scroll de la página.</p>
+            <div class="output-box" id="output-1-10">
+                <p>Desplaza la página para ver cambios en la consola.</p>
+            </div>
+        </section>
+
+        <section id="tema-1-11">
+            <h2>1.11 Coordenadas</h2>
+            <p>Determinando la posición exacta de los elementos en la página.</p>
+            <div class="output-box" id="output-1-11">
+                <button id="coord-button" style="margin-left: 50px; margin-top: 30px; padding: 10px;">Haz click para ver mis coordenadas</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto de Prácticas JavaScript - DOM | &copy; 2023</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

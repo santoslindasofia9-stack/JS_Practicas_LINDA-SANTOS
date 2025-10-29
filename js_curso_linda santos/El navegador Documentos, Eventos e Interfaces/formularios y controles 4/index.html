@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript.info - Formularios y Controles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec; /* Rosa muy claro, similar a tu imagen */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #e91e63; /* Rosa más oscuro para los títulos */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        section {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f8bbd0; /* Borde rosa claro */
+        }
+        h2 {
+            color: #e91e63;
+            border-bottom: 2px solid #f8bbd0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        form {
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px dashed #f48fb1; /* Borde punteado para formularios */
+            border-radius: 5px;
+            background-color: #fff8fb;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: calc(100% - 20px);
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #f06292; /* Borde rosa para inputs */
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="submit"], button {
+            background-color: #e91e63;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        input[type="submit"]:hover, button:hover {
+            background-color: #d81b60;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        .resultado-salida {
+            background-color: #ffebee; /* Fondo rosa aún más claro para resultados */
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: 1px solid #ffcdd2;
+        }
+        .mensaje-info {
+            font-style: italic;
+            color: #888;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1> Formularios y Controles</h1>
+
+    <section id="tema-4-1">
+        <h2>4.1 Propiedades y Métodos de Formularios</h2>
+        <p>Aquí exploraremos cómo acceder a elementos de formulario y sus propiedades en JavaScript.</p>
+        <form id="miFormulario">
+            <label for="nombreUsuario">Nombre:</label>
+            <input type="text" id="nombreUsuario" name="nombreUsuario" value="Juan Pérez">
+            <label for="emailUsuario">Email:</label>
+            <input type="email" id="emailUsuario" name="emailUsuario" value="juan.perez@example.com">
+            <input type="submit" value="Enviar Formulario (4.1)">
+        </form>
+        <div class="resultado-salida" id="resultado4-1">
+            <p>Propiedades del formulario se mostrarán en la consola al hacer clic en el botón.</p>
+        </div>
+        <p class="mensaje-info">Revisa la consola (F12) para ver las propiedades y elementos del formulario.</p>
+    </section>
+
+    <section id="tema-4-2">
+        <h2>4.2 Enfocado: enfoque/desenfoque</h2>
+        <p>Practicaremos con los eventos `focus` y `blur` para manejar el enfoque y desenfoque de elementos de entrada.</p>
+        <form>
+            <label for="inputFocus1">Campo 1:</label>
+            <input type="text" id="inputFocus1" placeholder="Haz clic aquí">
+            <label for="inputFocus2">Campo 2:</label>
+            <input type="text" id="inputFocus2" placeholder="Haz clic aquí">
+        </form>
+        <div class="resultado-salida" id="resultado4-2">
+            <p>Mensajes de enfoque/desenfoque aparecerán aquí.</p>
+        </div>
+        <p class="mensaje-info">Observa los mensajes en el recuadro de arriba al interactuar con los campos de texto.</p>
+    </section>
+
+    <section id="tema-4-3">
+        <h2>4.3 Eventos: change, input, cut, copy, paste</h2>
+        <p>Exploraremos los eventos más comunes asociados con la interacción del usuario en campos de texto.</p>
+        <form>
+            <label for="areaTextoChange">Escribe algo (evento 'change'):</label>
+            <textarea id="areaTextoChange" rows="3" placeholder="Este texto cambiará cuando pierdas el foco."></textarea>
+            <label for="inputInput">Escribe algo (evento 'input'):</label>
+            <input type="text" id="inputInput" placeholder="Este texto cambiará al instante.">
+            <label for="inputCopyPaste">Copia o pega aquí:</label>
+            <input type="text" id="inputCopyPaste" value="Texto para copiar o pegar">
+        </form>
+        <div class="resultado-salida" id="resultado4-3">
+            <p>Los resultados de los eventos se mostrarán aquí.</p>
+        </div>
+        <p class="mensaje-info">Interactúa con los campos de texto: escribe, copia, pega, y observa los resultados.</p>
+    </section>
+
+    <section id="tema-4-4">
+        <h2>4.4 Formularios: evento y método submit</h2>
+        <p>Aprenderemos a manejar el envío de formularios, tanto con el evento `submit` como programáticamente con `form.submit()`. </p>
+        <form id="formSubmit" action="/submit-ejemplo" method="GET">
+            <label for="campoSubmit">Dato para enviar:</label>
+            <input type="text" id="campoSubmit" name="dato" value="Valor de prueba">
+            <input type="submit" value="Enviar con submit (HTML)">
+        </form>
+        <button id="btnSubmitJS">Enviar con JS (form.submit())</button>
+        <div class="resultado-salida" id="resultado4-4">
+            <p>Los resultados del envío se mostrarán en la consola (o intentar enviar el formulario).</p>
+            <p><strong>Nota:</strong> El envío real del formulario recargará la página. Observa la URL o los mensajes en consola.</p>
+        </div>
+        <p class="mensaje-info">Al enviar el formulario, el navegador intenta recargar la página. Usa <code>event.preventDefault()</code> en la consola para detenerlo.</p>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>

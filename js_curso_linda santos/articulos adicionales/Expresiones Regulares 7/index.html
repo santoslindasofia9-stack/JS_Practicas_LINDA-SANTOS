@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript - Expresiones Regulares</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec; /* Fondo rosa claro */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #d81b60; /* Rosa oscuro para el título */
+            margin-bottom: 30px;
+        }
+        section {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff80ab; /* Borde rosa brillante */
+        }
+        h2 {
+            color: #ad1457; /* Un tono más oscuro de rosa para subtítulos */
+            margin-top: 0;
+            border-bottom: 1px solid #f8bbd0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        p {
+            line-height: 1.6;
+        }
+        .output {
+            background-color: #f0f4c3; /* Amarillo pastel para las salidas */
+            border: 1px solid #cddc39;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Mantiene el formato del texto */
+        }
+        .code-example {
+            background-color: #e0f2f7; /* Azul claro para bloques de código */
+            border: 1px solid #81d4fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            overflow-x: auto; /* Permite scroll horizontal si el código es largo */
+        }
+        .console-output {
+            background-color: #263238; /* Fondo oscuro para simular consola */
+            color: #eceff1; /* Texto claro */
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre-wrap;
+        }
+        strong {
+            color: #d81b60;
+        }
+    </style>
+</head>
+<body>
+    <h1>Expresiones Regulares en JavaScript</h1>
+
+    <section id="tema-7-1">
+        <h2>7.1 Patrones y banderas (flags)</h2>
+        <p>Aquí se demostrará la creación de patrones de expresiones regulares y el uso de banderas como <code>i</code> (ignorancia de mayúsculas/minúsculas) y <code>g</code> (búsqueda global).</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex1 = /patron/i;<br>
+                const str1 = "Este es un PATRON de prueba.";<br>
+                const result1 = regex1.test(str1);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-1"></div>
+    </section>
+
+    <section id="tema-7-2">
+        <h2>7.2 Clases de caracteres</h2>
+        <p>Se explorarán las clases de caracteres comunes como <code>\d</code> (dígitos), <code>\s</code> (espacios) y <code>\w</code> (caracteres alfanuméricos).</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex2 = /\d\s\w/;<br>
+                const str2 = "El número 1 es importante.";<br>
+                const result2 = regex2.test(str2);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-2"></div>
+    </section>
+
+    <section id="tema-7-3">
+        <h2>7.3 Unicode: bandera "u" y clase \p{...}</h2>
+        <p>Demostración del uso de la bandera <code>u</code> para el soporte completo de Unicode y las propiedades Unicode <code>\p{...}</code> para buscar caracteres por categoría.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex3 = /\p{Script=Cyrillic}/u;<br>
+                const str3 = "Hola мир"; // 'мир' significa 'mundo' en cirílico<br>
+                const result3 = regex3.test(str3);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-3"></div>
+    </section>
+
+    <section id="tema-7-4">
+        <h2>7.4 Anclas: inicio <code>^</code> y final <code>$</code> de cadena</h2>
+        <p>Uso de <code>^</code> para hacer coincidir el inicio de una cadena y <code>$</code> para el final de una cadena.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex4 = /^Hola$/;<br>
+                const str4a = "Hola";<br>
+                const str4b = "Hola mundo";
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-4"></div>
+    </section>
+
+    <section id="tema-7-5">
+        <h2>7.5 Modo multilínea de anclas <code>^ $</code>, bandera "m"</h2>
+        <p>Aplicación de la bandera <code>m</code> (multilínea) para que <code>^</code> y <code>$</code> coincidan con el inicio/fin de cada línea, no solo de la cadena completa.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex5 = /^\d/m;<br>
+                const str5 = "Primera línea\n2da línea\nTercera";<br>
+                const result5 = str5.match(regex5);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-5"></div>
+    </section>
+
+    <section id="tema-7-6">
+        <h2>7.6 Límite de palabra: <code>\b</code></h2>
+        <p>Uso de <code>\b</code> para hacer coincidir un límite de palabra, asegurando que el patrón coincida con palabras completas.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex6 = /\bcat\b/i;<br>
+                const str6a = "El gato es un cat.";<br>
+                const str6b = "La palabra catástrofe contiene cat.";
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-6"></div>
+    </section>
+
+    <section id="tema-7-7">
+        <h2>7.7 Escapando, caracteres especiales</h2>
+        <p>Cómo escapar caracteres especiales (<code>. + * ? ^ $ { } ( ) | [ ] \</code>) con una barra invertida <code>\</code>.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex7 = /2\+2=4\?/; // Coincide con la cadena "2+2=4?" literalmente<br>
+                const str7 = "La ecuación es 2+2=4?.";
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-7"></div>
+    </section>
+
+    <section id="tema-7-8">
+        <h2>7.8 Conjuntos y rangos [...]</h2>
+        <p>Definición de conjuntos de caracteres <code>[...]</code> y rangos <code>[a-z]</code> para hacer coincidir cualquier carácter dentro del conjunto o rango.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex8 = /[aeiouAEIOU]/g; // Busca todas las vocales<br>
+                const str8 = "Hola Mundo";<br>
+                const result8 = str8.match(regex8);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-8"></div>
+    </section>
+
+    <section id="tema-7-9">
+        <h2>7.9 Cuantificadores +, *, ? y {n}</h2>
+        <p>Uso de cuantificadores para especificar la cantidad de veces que un patrón puede repetirse: <code>+</code> (una o más), <code>*</code> (cero o más), <code>?</code> (cero o una), <code>{n}</code> (exactamente n), <code>{n,}</code> (n o más), <code>{n,m}</code> (entre n y m).</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex9 = /a+/g; // Una o más 'a'<br>
+                const str9 = "baaab";<br>
+                const result9 = str9.match(regex9);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-9"></div>
+    </section>
+
+    <section id="tema-7-10">
+        <h2>7.10 Cuantificadores codiciosos y perezosos</h2>
+        <p>Diferencia entre cuantificadores codiciosos (que coinciden con la mayor cantidad posible) y perezosos (que coinciden con la menor cantidad posible), usando el sufijo <code>?</code> para hacerlos perezosos.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const str10 = "<code>hola</code> <code>mundo</code>";<br>
+                const greedyRegex = /&lt;code&gt;.*&lt;\/code&gt;/;<br>
+                const lazyRegex = /&lt;code&gt;.*?&lt;\/code&gt;/g;<br>
+                const greedyMatch = str10.match(greedyRegex);<br>
+                const lazyMatch = str10.match(lazyRegex);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-10"></div>
+    </section>
+
+    <section id="tema-7-11">
+        <h2>7.11 Grupos de captura</h2>
+        <p>Uso de paréntesis <code>()</code> para crear grupos de captura y extraer partes específicas de una coincidencia.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex11 = /(\d{2})-(\d{2})-(\d{4})/; // Captura día, mes, año<br>
+                const str11 = "Fecha: 25-12-2023";<br>
+                const match11 = str11.match(regex11);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-11"></div>
+    </section>
+
+    <section id="tema-7-12">
+        <h2>7.12 Referencias inversas en patrones: <code>\N</code> y <code>\k&lt;nombre&gt;</code></h2>
+        <p>Uso de referencias inversas (backreferences) para hacer coincidir el texto que fue capturado previamente por un grupo.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex12 = /(['"])(.*?)\1/; // Coincide con texto entre comillas idénticas<br>
+                const str12a = 'Texto entre "comillas" dobles.';<br>
+                const str12b = "Texto entre 'comillas' simples.";<br>
+                const match12a = str12a.match(regex12);<br>
+                const match12b = str12b.match(regex12);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-12"></div>
+    </section>
+
+    <section id="tema-7-13">
+        <h2>7.13 Alternancia (O) <code>|</code></h2>
+        <p>Uso del operador <code>|</code> para especificar alternativas, haciendo coincidir cualquiera de los patrones separados por la barra vertical.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex13 = /perro|gato|pájaro/g;<br>
+                const str13 = "Mi perro y mi gato juegan con el pájaro.";<br>
+                const result13 = str13.match(regex13);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-13"></div>
+    </section>
+
+    <section id="tema-7-14">
+        <h2>7.14 Lookahead y lookbehind (revisar delante/detrás)</h2>
+        <p>Introducción a las aserciones de lookahead (<code>?=...</code>, <code>?!...</code>) y lookbehind (<code>?<=...</code>, <code>?<!...</code>) para hacer coincidir patrones sin incluirlos en el resultado final.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex14 = /\d+(?=€)/g; // Números seguidos de "€", sin incluir el "€"<br>
+                const str14 = "El precio es 100€ o 50$.";<br>
+                const result14 = str14.match(regex14);
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-14"></div>
+    </section>
+
+    <section id="tema-7-15">
+        <h2>7.15 Backtracking catastrófico</h2>
+        <p>Explicación de cuándo el backtracking puede llevar a un rendimiento muy lento o "catastrófico" y cómo evitarlo.</p>
+        <h3>Ejemplo (solo explicación, no código ejecutable directo para evitar bloqueo):</h3>
+        <p>No se proporciona un ejemplo ejecutable directo para el backtracking catastrófico, ya que su ejecución podría bloquear el navegador. En su lugar, se explica conceptualmente. Un patrón como <code>(a+)+b</code> aplicado a una cadena larga de 'a's puede causar un backtracking exponencialmente lento.</p>
+        <div class="output" id="output-7-15">
+            <strong>Explicación:</strong> Un patrón como <code>(a+)+b</code> aplicado a una cadena como "aaaaaaaaaaaaaaaaaaaaaaaaaab" puede intentar muchísimas combinaciones de "a+" para el grupo externo e interno antes de fallar con la 'b', llevando a un tiempo de ejecución exponencial. Es crucial diseñar patrones eficientes y evitar anidaciones de cuantificadores que permitan múltiples caminos para el mismo texto.
+        </div>
+    </section>
+
+    <section id="tema-7-16">
+        <h2>7.16 Indicador adhesivo "y", buscando en una posición.</h2>
+        <p>Uso de la bandera <code>y</code> (sticky) para hacer que la expresión regular solo busque coincidencias desde la posición actual de <code>lastIndex</code>.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const regex16 = /\w+/y;<br>
+                const str16 = "Hola Mundo";<br>
+                regex16.lastIndex = 5; // Empezar a buscar desde 'M'<br>
+                const match16 = regex16.exec(str16);<br>
+                regex16.lastIndex = 0; // Resetear para otra búsqueda si es necesario
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-16"></div>
+    </section>
+
+    <section id="tema-7-17">
+        <h2>7.17 Métodos de RegExp y String</h2>
+        <p>Repaso de los métodos principales para trabajar con expresiones regulares: <code>RegExp.prototype.test()</code>, <code>RegExp.prototype.exec()</code>, <code>String.prototype.match()</code>, <code>String.prototype.matchAll()</code>, <code>String.prototype.split()</code>, <code>String.prototype.search()</code>, <code>String.prototype.replace()</code>.</p>
+        <h3>Ejemplo:</h3>
+        <div class="code-example">
+            <code>
+                const text = "JavaScript es genial, JavaScript es divertido.";<br>
+                const re = /JavaScript/g;<br>
+                <br>
+                // test()<br>
+                const testResult = re.test(text);<br>
+                re.lastIndex = 0; // Resetear lastIndex para exec<br>
+                <br>
+                // exec()<br>
+                const execMatch = re.exec(text);<br>
+                re.lastIndex = 0; <br>
+                <br>
+                // match()<br>
+                const matchResult = text.match(re);<br>
+                <br>
+                // replace()<br>
+                const replaceResult = text.replace(re, "JS");<br>
+            </code>
+        </div>
+        <h3>Salida:</h3>
+        <div class="output" id="output-7-17"></div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>

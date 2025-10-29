@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript.info - Carga de Recursos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec; /* Fondo rosa claro */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #d81b60; /* Rosa oscuro */
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        section {
+            background-color: #ffebee; /* Rosa aún más claro */
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #f8bbd0; /* Borde rosa */
+        }
+        h2 {
+            color: #c2185b; /* Rosa intermedio */
+            border-bottom: 2px solid #f48fb1; /* Subrayado rosa */
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        p {
+            line-height: 1.6;
+        }
+        .output {
+            background-color: #f8bbd0; /* Un poco más oscuro para el output */
+            border-left: 5px solid #d81b60;
+            padding: 10px;
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #4a148c; /* Texto morado para diferenciar */
+        }
+        .console-output {
+            background-color: #e0f2f7; /* Un color diferente para la consola */
+            border-left: 5px solid #00acc1;
+            padding: 10px;
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #006064;
+        }
+    </style>
+</head>
+<body>
+    <h1>Carga de Recursos</h1>
+
+    <section id="tema-5-1">
+        <h2>5.1 Página: DOMContentLoaded, load, beforeunload, unload</h2>
+        <p>Aquí se demostrarán los eventos del ciclo de vida del documento y la carga de recursos.</p>
+        <div class="output" id="output-5-1">
+            <!-- Los resultados de los eventos se mostrarán aquí -->
+        </div>
+        <div class="console-output">
+            <p>Revisa la consola (F12) para ver más mensajes de estos eventos.</p>
+        </div>
+    </section>
+
+    <section id="tema-5-2">
+        <h2>5.2 Scripts: async, defer</h2>
+        <p>Exploración de cómo los atributos `async` y `defer` afectan la carga y ejecución de scripts.</p>
+        <div class="output" id="output-5-2">
+            <!-- Los resultados de la carga de scripts se mostrarán aquí -->
+        </div>
+        <div class="console-output">
+            <p>Observa el orden de ejecución de los scripts en la consola.</p>
+        </div>
+    </section>
+
+    <section id="tema-5-3">
+        <h2>5.3 Carga de recursos: onload y onerror</h2>
+        <p>Ejemplos de cómo manejar la carga exitosa y los errores al cargar recursos como imágenes o scripts dinámicamente.</p>
+        <div class="output" id="output-5-3">
+            <h3>Imagen de prueba:</h3>
+            <img id="test-image" src="" alt="Imagen de prueba" style="max-width: 100%; height: auto; border: 1px solid #f48fb1; display: none;">
+            <p id="image-status"></p>
+            <h3>Script de prueba:</h3>
+            <p id="script-status"></p>
+        </div>
+        <div class="console-output">
+            <p>Verifica la consola para los mensajes de carga de recursos.</p>
+        </div>
+    </section>
+
+    <!-- Script con 'defer' para main.js -->
+    <script defer src="main.js"></script>
+    <!-- Script adicional para demostrar 'async' -->
+    <script async src="async-script.js"></script>
+    <script>
+        // Este script es solo para simular un script asíncrono y ver su orden de ejecución
+        console.log('// Script inline ANTES de async-script.js (pero se ejecuta después si async-script.js se carga rápido)');
+    </script>
+</body>
+</html>

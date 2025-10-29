@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos en la UI - Prácticas JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec; /* Rosa muy claro */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #d81b60; /* Rosa más oscuro */
+            margin-bottom: 30px;
+        }
+        section {
+            background-color: #f8bbd0; /* Rosa claro */
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #880e4f; /* Rosa aún más oscuro */
+            margin-top: 0;
+            border-bottom: 2px solid #e91e63; /* Rosa brillante */
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .result-box {
+            background-color: #fff;
+            border: 1px solid #f48fb1; /* Rosa medio */
+            padding: 15px;
+            margin-top: 10px;
+            min-height: 50px;
+            border-radius: 4px;
+            word-wrap: break-word; /* Para que el texto largo se ajuste */
+        }
+        .event-area {
+            background-color: #ffebee; /* Rosa casi blanco */
+            border: 2px dashed #e91e63;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.1em;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .event-area:hover {
+            background-color: #f8bbd0;
+        }
+        .draggable {
+            width: 100px;
+            height: 100px;
+            background-color: #d81b60;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            position: relative; /* Para permitir el movimiento */
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .dropzone {
+            width: 200px;
+            height: 150px;
+            border: 2px dashed #880e4f;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #880e4f;
+            font-weight: bold;
+            background-color: #fce4ec;
+        }
+        .dropzone.hovered {
+            background-color: #f8bbd0;
+            border-color: #d81b60;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #d81b60;
+        }
+    </style>
+</head>
+<body>
+    <h1>Eventos en la UI - Prácticas JavaScript</h1>
+
+    <section id="tema-3-1">
+        <h2>3.1 Eventos del Mouse</h2>
+        <p>Haz clic en el cuadro de abajo para ver los eventos del mouse.</p>
+        <div class="event-area" id="mouseEventArea">Haz clic aquí o mueve el mouse</div>
+        <div class="result-box" id="mouseEventResult"></div>
+    </section>
+
+    <section id="tema-3-2">
+        <h2>3.2 Moviendo el mouse: mouseover/out, mouseenter/leave</h2>
+        <p>Mueve el puntero sobre los cuadros para observar las diferencias.</p>
+        <div style="display: flex; gap: 20px; margin-top: 15px;">
+            <div class="event-area" id="hoverAreaOverOut" style="flex: 1;">
+                `mouseover` y `mouseout`<br> (Este elemento y sus hijos)
+                <div style="background-color: #ffcdd2; padding: 10px; margin-top: 10px;">
+                    Hijo
+                </div>
+            </div>
+            <div class="event-area" id="hoverAreaEnterLeave" style="flex: 1;">
+                `mouseenter` y `mouseleave`<br> (Solo este elemento)
+                <div style="background-color: #ffcdd2; padding: 10px; margin-top: 10px;">
+                    Hijo
+                </div>
+            </div>
+        </div>
+        <div class="result-box" id="hoverEventResult"></div>
+    </section>
+
+    <section id="tema-3-3">
+        <h2>3.3 Arrastrar y Soltar con eventos del ratón</h2>
+        <p>Arrastra el cuadro rosado y suéltalo en la zona de destino.</p>
+        <div class="draggable" id="draggableBox">Arrastrame</div>
+        <div class="dropzone" id="dropzoneArea">Suelta aquí</div>
+        <div class="result-box" id="dragDropResult"></div>
+    </section>
+
+    <section id="tema-3-4">
+        <h2>3.4 Eventos de puntero</h2>
+        <p>Interactúa con el área para ver los eventos de puntero (más genéricos).</p>
+        <div class="event-area" id="pointerEventArea">Interactúa aquí (click, touch, etc.)</div>
+        <div class="result-box" id="pointerEventResult"></div>
+    </section>
+
+    <section id="tema-3-5">
+        <h2>3.5 Teclado: keydown y keyup</h2>
+        <p>Haz clic en el área de abajo y presiona algunas teclas.</p>
+        <div class="event-area" id="keyboardEventArea" tabindex="0" style="min-height: 80px; outline: none;">Presiona teclas aquí (asegúrate de hacer clic primero)</div>
+        <div class="result-box" id="keyboardEventResult"></div>
+    </section>
+
+    <section id="tema-3-6">
+        <h2>3.6 Desplazamiento (Scroll)</h2>
+        <p>Desplaza esta página hacia arriba y hacia abajo para ver el contador.</p>
+        <div class="result-box" id="scrollEventResult">Total de desplazamientos: 0</div>
+        <div style="height: 1000px; background-color: #fce4ec; margin-top: 20px; text-align: center; padding-top: 50px;">
+            Contenido de relleno para hacer scroll.
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>

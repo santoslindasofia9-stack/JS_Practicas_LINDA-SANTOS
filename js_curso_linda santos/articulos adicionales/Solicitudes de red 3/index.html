@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript.info - Solicitudes de Red</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec; /* Rosa muy claro */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: #e91e63; /* Rosa más oscuro */
+            font-size: 2.5em;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        section {
+            margin-bottom: 30px;
+            border: 1px solid #f8bbd0; /* Borde rosa claro */
+            border-radius: 5px;
+            padding: 20px;
+            background-color: #fff;
+        }
+        h2 {
+            color: #e91e63;
+            margin-top: 0;
+            border-bottom: 2px solid #f8bbd0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #d81b60;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, monospace;
+            color: #c2185b;
+        }
+        .output {
+            background-color: #ffebee; /* Rosa aún más claro para outputs */
+            border: 1px dashed #e91e63;
+            padding: 10px;
+            margin-top: 15px;
+            min-height: 50px;
+            color: #333;
+        }
+        .note {
+            background-color: #f3e5f5;
+            border-left: 5px solid #ab47bc;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>solicitudes de Red</h1>
+        <p>&lt;F12&gt; para ver la mayoría de los resultados.</p>
+    </header>
+
+    <div class="container">
+        <!-- Sección para Depuración en el navegador -->
+        <section id="seccion-3-1">
+            <h2>3.1 Depuración en el navegador</h2>
+            <p>Aquí se mostrarán mensajes en la consola del navegador para depuración.</p>
+            <div class="output" id="output-3-1"></div>
+            <p class="note">Abre la consola del navegador (F12) para ver los mensajes de <code>console.log()</code>.</p>
+        </section>
+
+        <!-- Sección para Estilo de codificación -->
+        <section id="seccion-3-2">
+            <h2>3.2 Estilo de codificación</h2>
+            <p>Ejemplo de código con buen estilo y formato.</p>
+            <pre><code id="code-3-2"></code></pre>
+            <div class="output" id="output-3-2"></div>
+        </section>
+
+        <!-- Sección para Comentarios -->
+        <section id="seccion-3-3">
+            <h2>3.3 Comentarios</h2>
+            <p>Este tema se explica a través de los comentarios en el archivo <code>main.js</code>.</p>
+            <div class="output" id="output-3-3">Revisa el archivo main.js para ver los ejemplos de comentarios.</div>
+            <p class="note">Los comentarios son esenciales para documentar tu código y hacerlo más legible.</p>
+        </section>
+
+        <!-- Sección para Fetch -->
+        <section id="seccion-3-4">
+            <h2>3.4 Fetch</h2>
+            <p>Ejemplo básico de cómo usar <code>fetch</code> para obtener datos de una API pública.</p>
+            <h3>Datos obtenidos:</h3>
+            <div class="output" id="output-3-4">Cargando datos...</div>
+            <p class="note">Se está realizando una solicitud a la API de JSONPlaceholder para obtener una publicación.</p>
+        </section>
+
+        <!-- Sección para FormData -->
+        <section id="seccion-3-5">
+            <h2>3.5 FormData</h2>
+            <p>Demostración de cómo crear y usar <code>FormData</code> para enviar datos en una solicitud.</p>
+            <h3>Datos enviados (simulados):</h3>
+            <div class="output" id="output-3-5">No se ha enviado nada aún.</div>
+            <button onclick="sendFormData()">Enviar FormData</button>
+            <p class="note">Abre la pestaña 'Network' en las herramientas de desarrollo (F12) para ver la solicitud.</p>
+        </section>
+
+        <!-- Sección para Fetch: Progreso de la descarga -->
+        <section id="seccion-3-6">
+            <h2>3.6 Fetch: Progreso de la descarga</h2>
+            <p>Muestra cómo monitorear el progreso de una descarga con la API Fetch.</p>
+            <h3>Progreso: <span id="progress-3-6">0%</span></h3>
+            <progress id="progressbar-3-6" value="0" max="100" style="width: 100%;"></progress>
+            <div class="output" id="output-3-6"></div>
+            <p class="note">Esto es útil para archivos grandes o para dar retroalimentación al usuario.</p>
+        </section>
+
+        <!-- Sección para Fetch: Abort -->
+        <section id="seccion-3-7">
+            <h2>3.7 Fetch: Abort</h2>
+            <p>Ejemplo de cómo cancelar una solicitud <code>fetch</code> en curso.</p>
+            <button onclick="startAbortableFetch()">Iniciar Fetch Abortable</button>
+            <button onclick="abortFetch()">Cancelar Fetch</button>
+            <div class="output" id="output-3-7"></div>
+            <p class="note">La cancelación es útil para evitar recursos innecesarios o cuando el usuario cambia de opinión.</p>
+        </section>
+
+        <!-- Sección para Fetch: Cross-Origin Requests -->
+        <section id="seccion-3-8">
+            <h2>3.8 Fetch: Cross-Origin Requests (CORS)</h2>
+            <p>Explicación de las solicitudes de origen cruzado y cómo <code>fetch</code> las maneja.</p>
+            <div class="output" id="output-3-8">Este tema se explica conceptualmente. Las peticiones CORS requieren una API configurada para aceptarlas. En este ejemplo se usará una API pública que permite CORS.</div>
+            <button onclick="fetchCORSData()">Probar Fetch CORS</button>
+            <div class="output" id="cors-output">Cargando datos CORS...</div>
+            <p class="note">CORS es una medida de seguridad del navegador. Necesitas un servidor que envíe los encabezados adecuados.</p>
+        </section>
+
+        <!-- Sección para Fetch API -->
+        <section id="seccion-3-9">
+            <h2>3.9 Fetch API (Conceptos adicionales)</h2>
+            <p>Aquí se resumen conceptos clave de la API Fetch, como los objetos Request y Response.</p>
+            <div class="output" id="output-3-9">La API Fetch ofrece una interfaz moderna para hacer solicitudes de red. Permite trabajar con objetos <code>Request</code> y <code>Response</code>, y usa Promesas para un manejo asíncrono.</div>
+            <p class="note">Es la base de las secciones anteriores. Un buen entendimiento es clave.</p>
+        </section>
+
+        <!-- Sección para Objetos URL -->
+        <section id="seccion-3-10">
+            <h2>3.10 Objetos URL</h2>
+            <p>Demostración de cómo usar la interfaz <code>URL</code> para parsear y construir URLs.</p>
+            <h3>URL Parseada:</h3>
+            <div class="output" id="output-3-10"></div>
+            <p class="note">Muy útil para manipular URLs de forma programática.</p>
+        </section>
+
+        <!-- Sección para XMLHttpRequest -->
+        <section id="seccion-3-11">
+            <h2>3.11 XMLHttpRequest (XHR)</h2>
+            <p>Ejemplo del "antiguo" objeto <code>XMLHttpRequest</code> para solicitudes HTTP.</p>
+            <button onclick="makeXHRRequest()">Hacer Solicitud XHR</button>
+            <div class="output" id="output-3-11"></div>
+            <p class="note">Aunque Fetch es el estándar moderno, es importante conocer XHR por compatibilidad o proyectos legados.</p>
+        </section>
+
+        <!-- Sección para Carga de archivos reanudable -->
+        <section id="seccion-3-12">
+            <h2>3.12 Carga de archivos reanudable</h2>
+            <p>Concepto y simulación de una carga de archivos reanudable.</p>
+            <div class="output" id="output-3-12">La carga de archivos reanudable generalmente implica enviar el archivo en "chunks" y guardar el progreso en el servidor. Aquí simulamos el proceso.</div>
+            <button onclick="simulateResumableUpload()">Simular Carga Reanudable</button>
+            <div class="output" id="upload-progress">Progreso de simulación: 0%</div>
+            <p class="note">Esto requiere lógica tanto en el cliente como en el servidor. El cliente envía 'Range' headers y el servidor responde con 'Content-Range'.</p>
+        </section>
+
+        <!-- Sección para Sondeo largo -->
+        <section id="seccion-3-13">
+            <h2>3.13 Sondeo largo (Long Polling)</h2>
+            <p>Explicación y simulación del patrón de sondeo largo para recibir actualizaciones casi en tiempo real.</p>
+            <button onclick="startLongPolling()">Iniciar Sondeo Largo</button>
+            <div class="output" id="long-polling-output">Esperando actualizaciones...</div>
+            <p class="note">El servidor mantiene la conexión abierta hasta que hay datos nuevos, luego la cierra y el cliente abre una nueva.</p>
+        </section>
+
+        <!-- Sección para WebSocket -->
+        <section id="seccion-3-14">
+            <h2>3.14 WebSocket</h2>
+            <p>Demostración de una conexión WebSocket para comunicación bidireccional en tiempo real.</p>
+            <button onclick="connectWebSocket()">Conectar WebSocket</button>
+            <button onclick="sendWebSocketMessage()">Enviar Mensaje</button>
+            <div class="output" id="websocket-output">Estado: Desconectado</div>
+            <p class="note">WebSocket es ideal para aplicaciones de chat, juegos o paneles de control en tiempo real.</p>
+        </section>
+
+        <!-- Sección para Eventos enviados por el servidor -->
+        <section id="seccion-3-15">
+            <h2>3.15 Eventos enviados por el servidor (Server-Sent Events - SSE)</h2>
+            <p>Demostración de cómo usar Server-Sent Events para recibir actualizaciones unidireccionales del servidor.</p>
+            <button onclick="startSSE()">Iniciar SSE</button>
+            <div class="output" id="sse-output">Esperando eventos del servidor...</div>
+            <p class="note">SSE es más simple que WebSockets para escenarios donde el cliente solo necesita recibir actualizaciones del servidor.</p>
+        </section>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
